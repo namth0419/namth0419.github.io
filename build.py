@@ -439,6 +439,33 @@ def h_patents(cv):
     return "\n".join(out)
 
 
+def h_software(cv):
+    """직접 만든 연구용 프로그램. 이름 · 종류 · 한두 문장 설명 · 링크 버튼(Download, GitHub …)"""
+    out = []
+    for s in cv.get("software", []):
+        kind = f' <span class="pdetail">· {esc_html(s["kind"])}</span>' if s.get("kind") else ""
+        links = "".join(f'<a class="lnk" href="{esc_html(l["url"])}" target="_blank" rel="noopener">{esc_html(l["label"])}</a>'
+                        for l in s.get("links", []))
+        body = (f'<b>{esc_html(s["name"])}</b>{kind}<br>{inline(s.get("summary", ""), "html", cv["me"])}'
+                + (f'\n            <div class="links">{links}</div>\n          ' if links else ""))
+        img = s.get("image")
+        if not img:
+            out.append(f'        <li>{body}</li>')
+            continue
+        # 화면 캡처가 있으면 논문 그림과 같은 2단 배치 (웹 전용, PDF에는 안 들어감)
+        alt = esc_html(s.get("image_alt") or s["name"] + " screenshot")
+        out.append(
+            '        <li class="has-fig">\n'
+            '          <figure class="pub-fig">\n'
+            f'            <a href="{esc_html(img)}" target="_blank" rel="noopener" aria-label="Open full-size screenshot">\n'
+            f'              <img src="{esc_html(img)}" alt="{alt}" loading="lazy">\n'
+            '            </a>\n'
+            '          </figure>\n'
+            f'          <div class="pub-body">{body}</div>\n'
+            '        </li>')
+    return "\n".join(out)
+
+
 def analytics_snippet(a):
     """방문자 통계 스크립트. cv.json 의 analytics 블록으로 제어."""
     if not a:
@@ -513,10 +540,11 @@ HTML_SECTIONS = [
     ("publications", "Publications · SCIE &amp; ESCI", "Publications", h_publications),
     ("talks",        "Conferences &amp; Presentations", "Talks", h_talks),
     ("patents",      "Patents",      "Patents",      h_patents),
+    ("software",     "Software",     "Software",     h_software),
     ("honors",       "Honors &amp; Awards", "Honors", lambda cv: h_entries(cv["honors"], cv)),
 ]
 
-LIST_SECTIONS = {"publications", "talks", "patents"}
+LIST_SECTIONS = {"publications", "talks", "patents", "software"}
 
 
 def build_html(cv):
@@ -705,6 +733,16 @@ def t_patents(cv):
     return "\\begin{enumerate}\n%s\n\\end{enumerate}" % "\n\n".join(items)
 
 
+def t_software(cv):
+    items = []
+    for s in cv.get("software", []):
+        links = ", ".join("\\href{%s}{%s}" % (esc_tex_url(l["url"]), esc_tex(l["label"])) for l in s.get("links", []))
+        items.append("  \\item \\textbf{%s}%s. %s%s" % (
+            esc_tex(s["name"]), (" (%s)" % esc_tex(s["kind"])) if s.get("kind") else "",
+            inline(s.get("summary", ""), "tex", cv["me"]), (" [%s]" % links) if links else ""))
+    return "\\begin{enumerate}\n%s\n\\end{enumerate}" % "\n\n".join(items) if items else ""
+
+
 TEX_SECTIONS = [
     ("Personal Statement",           lambda cv: inline(cv["statement"], "tex", cv["me"])),
     ("Academic Education",           lambda cv: t_entries(cv["education"], cv)),
@@ -715,6 +753,7 @@ TEX_SECTIONS = [
     ("Publications (SCIE \\& ESCI)", t_publications),
     ("Conferences and Presentations", t_talks),
     ("Patents",                      t_patents),
+    ("Software",                     t_software),
 ]
 
 
@@ -751,7 +790,9 @@ def build_tex(cv):
 
     secs = []
     for title, fn in TEX_SECTIONS:
-        secs.append("\\cvsection{%s}\n%s" % (title, fn(cv)))
+        body = fn(cv)
+        if body.strip():              # 내용이 없는 섹션(예: software 비움)은 생략
+            secs.append("\\cvsection{%s}\n%s" % (title, body))
 
     return (BANNER_TEX + tpl
             .replace("{{FIELDS}}", "\n".join(fields))

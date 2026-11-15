@@ -53,7 +53,13 @@
     "",
     "news_visible: News 를 처음에 몇 개까지 보여줄지 (기본 5).",
     "  나머지는 'Show all N' 버튼을 눌러야 펼쳐집니다. 항목이 이 수 이하면 버튼이 안 생깁니다.",
-    "  0 이나 음수를 넣으면 접지 않고 전부 표시합니다."
+    "  0 이나 음수를 넣으면 접지 않고 전부 표시합니다.",
+    "",
+    "Software (Patents 아래, 웹 + PDF):",
+    "  {\"name\": \"이름\", \"kind\": \"Windows desktop app · Python\", \"summary\": \"한두 문장 설명\",",
+    "   \"links\": [{\"label\": \"GitHub\", \"url\": \"https://...\"}],",
+    "   \"image\": \"assets/software/이름.webp\", \"image_alt\": \"화면 설명\"}   ← 화면 캡처 (선택, 웹 전용)",
+    "  links 는 여러 개 가능 (Download, GitHub, Docs …). 배열이 비면 섹션 자체가 사라집니다."
   ],
   "me": "Taehyun Nam",
   "site_url": "https://namth0419.github.io",
@@ -470,6 +476,28 @@
       "title": "Electrolyte–channel interface engineering for short-term and long-term memory differentiation in OECTs for physical reservoir computing",
       "detail": "Korean Patent (Priority Claim Country); Application Number: 10-2026-0184022, United States of America Patent; In submission",
       "status": "in_submission"
+    }
+  ],
+  "software": [
+    {
+      "name": "Scholaris",
+      "kind": "Windows desktop app · Python",
+      "summary": "Research assistant for literature search, PDF library management, and pre-submission reference checking (retracted citations, DOI and metadata mismatches, citation-order errors). Free to download.",
+      "image": "assets/software/scholaris.webp",
+      "image_alt": "Scholaris main window: search bar, filters, and home dashboard",
+      "links": [
+        {"label": "Download", "url": "https://github.com/namth0419/scholaris-releases/releases/latest"}
+      ]
+    },
+    {
+      "name": "Flaker",
+      "kind": "Python · OpenCV",
+      "summary": "Computer-vision toolkit for 2D-material device fabrication: batch detection of exfoliated flakes in optical micrographs with isolation checking, and fiducial-based image alignment that generates Raith EBL alignment files.",
+      "image": "assets/software/flaker.webp",
+      "image_alt": "Flaker Flake Analyzer tab: analysis parameters and batch-processing controls",
+      "links": [
+        {"label": "GitHub", "url": "https://github.com/namth0419/Flaker"}
+      ]
     }
   ],
   "analytics": {
