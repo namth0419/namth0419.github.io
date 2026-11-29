@@ -282,6 +282,8 @@
         "E-beam evaporator",
         "E-beam lithography",
         "Photo-lithography mask aligner",
+        "Maskless Laser Aligner",
+        "RF/DC Sputter Tools",
         "Reactive ion etching (RIE) system",
         "Plasma treatment system",
         "Optical microscope",
@@ -301,8 +303,6 @@
         "ORCA",
         "LAMMPS",
         "OriginLab",
-        "ChemDraw",
-        "ImageJ",
         "Raith lithography"
       ]
     },
@@ -310,12 +310,12 @@
       "label": "Making & General",
       "items": [
         "Fusion360",
-        "Cura slicer",
         "Homebrew 3D printer",
-        "WordPress",
+        "Laser cutter",
+        "CNC machine",
+        "Arduino, STM32, ESP32",
+        "Xylinx FPGA",
         "Apache server",
-        "MS Office",
-        "Linux",
         "Photoshop",
         "Illustrator",
         "Blender"
